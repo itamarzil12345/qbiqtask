@@ -14,6 +14,8 @@ export interface ProductSummary {
   category: string;
   shortDescription: string;
   thumbnailUrl: string;
+  averageRating?: number;
+  reviewCount?: number;
 }
 
 export interface Product extends ProductSummary {
@@ -32,6 +34,10 @@ export interface CartItem {
 export interface ProductQuery {
   name?: string;
   category?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  minRating?: number;
+  minReviews?: number;
   sortBy?: string;
   order?: string;
 }
@@ -41,4 +47,22 @@ export interface CheckoutResult {
   totalPrice: number;
   itemCount: number;
   message: string;
+}
+
+export interface FilterSettings {
+  searchByName: boolean;
+  filterByCategory: boolean;
+  priceRange: boolean;
+  ratingFilter: boolean;
+  reviewsFilter: boolean;
+  sortOptions: boolean;
+}
+
+export interface ProductUpdate {
+  name: string;
+  price: number;
+  category: string;
+  shortDescription: string;
+  longDescription: string;
+  thumbnailUrl: string;
 }

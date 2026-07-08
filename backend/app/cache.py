@@ -6,21 +6,10 @@ import json
 import logging
 from typing import Any
 
-import redis
-
-from .config import CACHE_KEY_PREFIX, CACHE_TTL_SECONDS, REDIS_URL
+from .config import CACHE_KEY_PREFIX, CACHE_TTL_SECONDS
+from .redis_client import client as _client
 
 logger = logging.getLogger(__name__)
-
-try:
-    _client: redis.Redis | None = redis.Redis.from_url(
-        REDIS_URL, decode_responses=True, socket_connect_timeout=1
-    )
-    _client.ping()
-    logger.info("Connected to Redis at %s", REDIS_URL)
-except Exception as exc:  # noqa: BLE001 - degrade gracefully on any Redis error
-    logger.warning("Redis unavailable (%s); caching disabled", exc)
-    _client = None
 
 
 def _namespaced(key: str) -> str:
@@ -47,3 +36,15 @@ def set_cached(key: str, value: Any, ttl: int = CACHE_TTL_SECONDS) -> None:
         _client.setex(_namespaced(key), ttl, json.dumps(value))
     except Exception as exc:  # noqa: BLE001
         logger.warning("Cache write failed for %s: %s", key, exc)
+
+
+def invalidate(pattern: str) -> None:
+    """Delete cached keys matching a namespaced glob (e.g. 'product*')."""
+    if _client is None:
+        return
+    try:
+        keys = list(_client.scan_iter(match=_namespaced(pattern)))
+        if keys:
+            _client.delete(*keys)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Cache invalidation failed for %s: %s", pattern, exc)
