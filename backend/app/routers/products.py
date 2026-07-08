@@ -37,8 +37,14 @@ def list_categories() -> list[str]:
 
 @router.get("/{product_id}", response_model=Product)
 def get_product(product_id: str) -> Product:
-    """Return a single product or 404 when the id is unknown."""
+    """Return a single product or 404 when the id is unknown (cached)."""
+    cache_key = f"product:{product_id}"
+    cached = get_cached(cache_key)
+    if cached is not None:
+        return Product(**cached)
+
     product = get_product_by_id(product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
+    set_cached(cache_key, product.model_dump())
     return product
