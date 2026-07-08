@@ -17,6 +17,16 @@ Requires Docker Desktop running.
 docker compose up --build
 ```
 
+Once everything is healthy the frontend container prints the link to open:
+
+```
+  =============================================
+   Mini Shop is running
+   Frontend  ->  http://localhost:8080
+   API docs  ->  http://localhost:8080/api/docs
+  =============================================
+```
+
 Then open **http://localhost:8080**.
 
 | Service  | URL                                | Notes                          |
