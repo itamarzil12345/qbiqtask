@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ebook-clean-code",
+    "name": "Clean Code Essentials",
+    "price": 24.99,
+    "category": "E-books",
+    "shortDescription": "A concise guide to writing readable, maintainable software.",
+    "longDescription": "Clean Code Essentials distills decades of engineering wisdom into a practical handbook. Learn naming, functions, error handling, and refactoring patterns that keep codebases healthy as they grow. Includes real-world before/after examples in multiple languages.",
+    "thumbnailUrl": "https://picsum.photos/seed/clean-code/600/400",
+    "reviews": [
+      { "id": "r1", "author": "Dana K.", "rating": 5, "comment": "Changed how I structure my code. Highly recommended." },
+      { "id": "r2", "author": "Miguel R.", "rating": 4, "comment": "Great examples, wish it covered more languages." }
+    ]
+  },
+  {
+    "id": "ebook-async-python",
+    "name": "Async Python in Depth",
+    "price": 29.99,
+    "category": "E-books",
+    "shortDescription": "Master asyncio, concurrency, and high-performance Python.",
+    "longDescription": "A deep dive into Python's asynchronous ecosystem. Understand event loops, coroutines, tasks, and structured concurrency. Build scalable network services and avoid common pitfalls with battle-tested patterns.",
+    "thumbnailUrl": "https://picsum.photos/seed/async-python/600/400",
+    "reviews": [
+      { "id": "r3", "author": "Sara L.", "rating": 5, "comment": "Finally understand asyncio. Worth every cent." }
+    ]
+  },
+  {
+    "id": "software-devtools-pro",
+    "name": "DevTools Pro License",
+    "price": 149.0,
+    "category": "Software",
+    "shortDescription": "A one-year license for the professional developer toolkit.",
+    "longDescription": "DevTools Pro bundles a smart editor, a database explorer, an API tester, and a performance profiler. The Pro license unlocks team collaboration, unlimited projects, and priority support for a full year.",
+    "thumbnailUrl": "https://picsum.photos/seed/devtools/600/400",
+    "reviews": [
+      { "id": "r4", "author": "Tom B.", "rating": 4, "comment": "Solid toolkit, the profiler alone is worth it." },
+      { "id": "r5", "author": "Priya N.", "rating": 5, "comment": "Our team's productivity jumped noticeably." }
+    ]
+  },
+  {
+    "id": "software-cloud-backup",
+    "name": "CloudBackup Standard",
+    "price": 59.5,
+    "category": "Software",
+    "shortDescription": "Automated encrypted backups for your projects.",
+    "longDescription": "CloudBackup Standard keeps your work safe with continuous, end-to-end encrypted backups. Restore any file to any point in time, sync across devices, and sleep well knowing your data is protected.",
+    "thumbnailUrl": "https://picsum.photos/seed/cloud-backup/600/400",
+    "reviews": [
+      { "id": "r6", "author": "Anna W.", "rating": 4, "comment": "Set it and forget it. Restores are fast." }
+    ]
+  },
+  {
+    "id": "course-vue-mastery",
+    "name": "Vue 3 Mastery Course",
+    "price": 89.0,
+    "category": "Courses",
+    "shortDescription": "Build production apps with Vue 3 and the Composition API.",
+    "longDescription": "A hands-on course covering Vue 3 fundamentals, the Composition API, Pinia state management, routing, testing, and deployment. Includes 40+ lessons, downloadable projects, and a certificate of completion.",
+    "thumbnailUrl": "https://picsum.photos/seed/vue-course/600/400",
+    "reviews": [
+      { "id": "r7", "author": "Leo F.", "rating": 5, "comment": "Best Vue course I've taken. Clear and practical." },
+      { "id": "r8", "author": "Emma C.", "rating": 5, "comment": "The Pinia section was exactly what I needed." }
+    ]
+  },
+  {
+    "id": "course-fastapi-bootcamp",
+    "name": "FastAPI Backend Bootcamp",
+    "price": 79.0,
+    "category": "Courses",
+    "shortDescription": "Design and ship robust REST APIs with FastAPI.",
+    "longDescription": "Go from zero to production with FastAPI. Cover routing, validation, dependency injection, authentication, caching with Redis, testing, and containerized deployment. Build a real e-commerce API along the way.",
+    "thumbnailUrl": "https://picsum.photos/seed/fastapi-course/600/400",
+    "reviews": [
+      { "id": "r9", "author": "Nadia H.", "rating": 4, "comment": "Very thorough. The caching module was a highlight." }
+    ]
+  },
+  {
+    "id": "ebook-typescript-patterns",
+    "name": "TypeScript Design Patterns",
+    "price": 27.5,
+    "category": "E-books",
+    "shortDescription": "Apply classic design patterns idiomatically in TypeScript.",
+    "longDescription": "Explore creational, structural, and behavioral patterns rewritten for modern TypeScript. Each pattern includes typed examples, trade-offs, and guidance on when (and when not) to reach for it.",
+    "thumbnailUrl": "https://picsum.photos/seed/ts-patterns/600/400",
+    "reviews": [
+      { "id": "r10", "author": "Oscar D.", "rating": 4, "comment": "Pragmatic and well typed. Good reference." }
+    ]
+  },
+  {
+    "id": "software-uikit-tokens",
+    "name": "UIKit Design Tokens",
+    "price": 39.0,
+    "category": "Software",
+    "shortDescription": "A themeable design-token system for modern web apps.",
+    "longDescription": "UIKit Design Tokens gives you a coherent, themeable foundation of colors, spacing, and typography. Export to CSS, Tailwind, or your framework of choice and keep light and dark modes perfectly in sync.",
+    "thumbnailUrl": "https://picsum.photos/seed/uikit/600/400",
+    "reviews": [
+      { "id": "r11", "author": "Yuki T.", "rating": 5, "comment": "Dropped straight into our Tailwind setup. Lovely." }
+    ]
+  }
+]
