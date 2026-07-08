@@ -1,0 +1,59 @@
+# Render Blueprint — deploys the whole Mini Shop stack in one shot.
+# In Render: New > Blueprint > connect this repo. Render reads this file and
+# provisions all three services. Spec: https://render.com/docs/blueprint-spec
+#
+# Topology:
+#   qbiq-minishop-web  — Vue SPA on Render's static CDN (no cold starts)
+#   qbiq-minishop-api  — FastAPI (Docker), public; wakes on first request
+#   qbiq-minishop-kv   — Redis: TTL cache + durable store (edits & settings)
+
+services:
+  # --- Backend: FastAPI (Docker) ---
+  - type: web
+    name: qbiq-minishop-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*" # demo has no cookies/credentials, so any origin is fine
+      - key: CACHE_TTL_SECONDS
+        value: "60"
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: qbiq-minishop-kv
+          property: connectionString
+
+  # --- Frontend: Vue SPA (static site + CDN) ---
+  - type: web
+    name: qbiq-minishop-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      # Backend host (no scheme), inlined into the build. Deterministic from the
+      # API service name above; if Render appends a suffix on a name collision,
+      # update this one value and redeploy the frontend.
+      - key: VITE_API_ORIGIN
+        value: qbiq-minishop-api.onrender.com
+    routes:
+      # SPA history fallback: unknown paths serve index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # --- Redis / Key Value: TTL cache + durable store for edits & settings ---
+  - type: keyvalue
+    name: qbiq-minishop-kv
+    plan: free
+    region: oregon
+    # noeviction protects persisted edits/settings from being dropped under
+    # memory pressure (the dataset is tiny). Cache keys carry their own TTL.
+    maxmemoryPolicy: noeviction
+    ipAllowList: [] # internal connections only (no public access)

@@ -29,4 +29,18 @@ services:
     ports:
       - "8080:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    # Print a clear banner with the app URL, then run nginx in the foreground.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        echo
+        echo '  ============================================='
+        echo '   Mini Shop is running'
+        echo '   Frontend  ->  http://localhost:8080'
+        echo '   API docs  ->  http://localhost:8080/api/docs'
+        echo '  ============================================='
+        echo
+        exec nginx -g 'daemon off;'
