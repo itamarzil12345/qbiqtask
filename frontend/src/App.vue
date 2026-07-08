@@ -13,9 +13,6 @@ import AppHeader from "@/components/AppHeader.vue";
         </transition>
       </RouterView>
     </main>
-    <footer class="border-t border-slate-200 bg-white/70 py-4 text-center text-sm text-slate-400">
-      Mini Shop - a full-stack demo (Vue 3 · FastAPI · Redis)
-    </footer>
   </div>
 </template>
 

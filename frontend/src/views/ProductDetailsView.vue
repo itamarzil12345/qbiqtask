@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { RouterLink } from "vue-router";
+import { RouterLink, useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import Button from "primevue/button";
 import ReviewList from "@/components/ReviewList.vue";
@@ -16,6 +16,7 @@ import { formatPrice } from "@/utils/format";
 
 const props = defineProps<{ id: string }>();
 const cart = useCartStore();
+const router = useRouter();
 const added = ref(false);
 const { editMode } = storeToRefs(useUiStore());
 
@@ -57,6 +58,12 @@ function addToCart(): void {
 
 function onProductSaved(updated: Product): void {
   product.value = updated;
+}
+
+async function onProductDeleted(deleted: Product): Promise<void> {
+  cart.removeFromCart(deleted.id);
+  product.value = null;
+  await router.push({ name: ROUTE_NAMES.products });
 }
 
 onMounted(run);
@@ -166,7 +173,12 @@ onMounted(run);
             </div>
           </dl>
         </div>
-        <ProductEditForm v-else :product="product" @saved="onProductSaved" />
+        <ProductEditForm
+          v-else
+          :product="product"
+          @saved="onProductSaved"
+          @deleted="onProductDeleted"
+        />
       </section>
 
       <section class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">

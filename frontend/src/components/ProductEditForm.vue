@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { reactive, ref } from "vue";
-import { updateProduct } from "@/api/products";
+import { deleteProduct, updateProduct } from "@/api/products";
 import { ApiError } from "@/api/client";
 import type { Product, ProductUpdate } from "@/types";
 
 const props = defineProps<{ product: Product }>();
-const emit = defineEmits<{ saved: [product: Product] }>();
+const emit = defineEmits<{ saved: [product: Product]; deleted: [product: Product] }>();
 
 const form = reactive<ProductUpdate>({
   name: props.product.name,
@@ -24,6 +24,7 @@ const TEXT_FIELDS: { key: keyof ProductUpdate; label: string }[] = [
 ];
 
 const saving = ref(false);
+const deleting = ref(false);
 const saved = ref(false);
 const error = ref<string | null>(null);
 const inputClass =
@@ -46,6 +47,22 @@ async function save(): Promise<void> {
     error.value = err instanceof ApiError ? err.message : "Save failed. Try again.";
   } finally {
     saving.value = false;
+  }
+}
+
+async function remove(): Promise<void> {
+  const confirmed = window.confirm(`Delete ${props.product.name} from the shop?`);
+  if (!confirmed) return;
+
+  deleting.value = true;
+  error.value = null;
+  try {
+    const deleted = await deleteProduct(props.product.id);
+    emit("deleted", deleted);
+  } catch (err) {
+    error.value = err instanceof ApiError ? err.message : "Delete failed. Try again.";
+  } finally {
+    deleting.value = false;
   }
 }
 </script>
@@ -87,11 +104,25 @@ async function save(): Promise<void> {
     </label>
 
     <div class="flex items-center gap-3">
-      <button type="submit" class="btn-primary" :disabled="saving">
+      <button type="submit" class="btn-primary" :disabled="saving || deleting">
         <i v-if="saving" class="pi pi-spin pi-spinner" aria-hidden="true" />
         {{ saved ? "Saved ✓" : "Save changes" }}
       </button>
       <span v-if="error" role="alert" class="text-sm text-red-600">{{ error }}</span>
+    </div>
+
+    <div class="border-t border-amber-200 pt-4">
+      <button
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white
+          px-4 py-2 font-medium text-red-700 transition hover:bg-red-50
+          disabled:cursor-not-allowed disabled:opacity-50"
+        :disabled="saving || deleting"
+        @click="remove"
+      >
+        <i :class="deleting ? 'pi pi-spin pi-spinner' : 'pi pi-trash'" aria-hidden="true" />
+        {{ deleting ? "Deleting..." : "Delete product" }}
+      </button>
     </div>
   </form>
 </template>

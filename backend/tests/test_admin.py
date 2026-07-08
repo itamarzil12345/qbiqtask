@@ -1,7 +1,8 @@
 """Unit tests for admin edit-mode features: product update + filter settings."""
 import pytest
 
-from app.data import get_all_products, update_product
+from app import data as product_data
+from app.data import delete_product, get_all_products, get_product_by_id, update_product
 from app.models import FilterSettings, ProductUpdate
 from app.services import settings as settings_service
 
@@ -41,6 +42,19 @@ def test_update_unknown_product_returns_none():
         shortDescription="s", longDescription="l", thumbnailUrl="t",
     )
     assert update_product("does-not-exist", payload) is None
+
+
+def test_delete_removes_product_from_catalog():
+    original = get_all_products()[0]
+    try:
+        deleted = delete_product(original.id)
+        assert deleted is not None
+        assert deleted.id == original.id
+        assert get_product_by_id(original.id) is None
+        assert all(product.id != original.id for product in get_all_products())
+        assert delete_product(original.id) is None
+    finally:
+        product_data._products = None
 
 
 @pytest.fixture(autouse=True)

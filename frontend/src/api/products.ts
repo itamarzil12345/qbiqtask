@@ -34,3 +34,9 @@ export function updateProduct(id: string, payload: ProductUpdate): Promise<Produ
     body: JSON.stringify(payload),
   });
 }
+
+export function deleteProduct(id: string): Promise<Product> {
+  return request<Product>(`/products/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+}

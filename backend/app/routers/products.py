@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from ..cache import get_cached, invalidate, set_cached
 from ..data import (
+    delete_product,
     get_all_products,
     get_categories,
     get_product_by_id,
@@ -79,3 +80,13 @@ def edit_product(product_id: str, payload: ProductUpdate) -> Product:
         raise HTTPException(status_code=404, detail="Product not found")
     invalidate("product*")  # clears both list and details cache entries
     return updated
+
+
+@router.delete("/{product_id}", response_model=Product)
+def remove_product(product_id: str) -> Product:
+    """Delete a product from the catalog (admin/edit mode) and drop stale caches."""
+    deleted = delete_product(product_id)
+    if deleted is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+    invalidate("product*")  # clears both list and details cache entries
+    return deleted

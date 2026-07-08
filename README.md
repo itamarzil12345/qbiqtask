@@ -123,6 +123,7 @@ Base path: `/api`. Full interactive docs at `/api/docs`.
 | `GET`    | `/api/products/categories`   | Distinct categories (for the filter UI).               |
 | `GET`    | `/api/products/{id}`         | Single product with `longDescription` + `reviews`. `404` if unknown. |
 | `PUT`    | `/api/products/{id}`         | **Edit mode**: update product fields; invalidates caches. `404` if unknown. |
+| `DELETE` | `/api/products/{id}`         | **Edit mode**: remove a product from the shop; invalidates caches. `404` if unknown. |
 | `GET`    | `/api/cart`                  | Read the server-side (in-memory) cart.                 |
 | `POST`   | `/api/cart/items`            | Add an item `{ productId, quantity }`.                 |
 | `PATCH`  | `/api/cart/items/{id}`       | Set an item's quantity (`0` removes it).               |
@@ -183,8 +184,8 @@ shop between the end-user experience and an admin edit mode:
 
 - **Edit product details** — on a product page, edit mode replaces the info panel
   with a form (name, price, category, descriptions, thumbnail). Saving `PUT`s to
-  the backend, which updates the catalog and **invalidates the Redis caches** so
-  the change is visible immediately.
+  the backend, and deleting calls `DELETE /api/products/{id}`. Both update the
+  catalog and **invalidate the Redis caches** so the change is visible immediately.
 - **Configure visible filters** — on the list page, edit mode shows a panel to
   choose which filters end users see (search, category, price, rating, reviews,
   sort). The choice is saved via `PUT /api/settings/filters` and the FilterBar

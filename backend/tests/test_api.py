@@ -1,6 +1,7 @@
 """HTTP-level tests that verify routes are wired up (not just services)."""
 from fastapi.testclient import TestClient
 
+from app import data as product_data
 from app.main import app
 
 client = TestClient(app)
@@ -51,3 +52,20 @@ def test_edit_unknown_product_returns_404():
         "shortDescription": "s", "longDescription": "l", "thumbnailUrl": "t",
     }
     assert client.put("/api/products/nope", json=payload).status_code == 404
+
+
+def test_delete_product_via_api():
+    product = client.get("/api/products").json()[0]
+    try:
+        response = client.delete(f"/api/products/{product['id']}")
+        assert response.status_code == 200
+        assert response.json()["id"] == product["id"]
+        assert client.get(f"/api/products/{product['id']}").status_code == 404
+        product_ids = {item["id"] for item in client.get("/api/products").json()}
+        assert product["id"] not in product_ids
+    finally:
+        product_data._products = None
+
+
+def test_delete_unknown_product_returns_404():
+    assert client.delete("/api/products/nope").status_code == 404
